@@ -3,7 +3,7 @@ public class Voiture {
     private String id;
     private String nom;
     private String marque;
-    private double vitesse; // km par tour
+    private double vitesse;
 
     public Voiture(String id, String nom, String marque, double vitesse) {
         if (id == null || id.trim().isEmpty()) {
