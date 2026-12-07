@@ -14,7 +14,7 @@ public class Participation {
 
     public void avancer(double distanceTotale) {
         if (arrivee) {
-            return; // une voiture arrivée ne progresse plus
+            return;
         }
         nbTours++;
         distanceParcourue = Math.min(distanceParcourue + voiture.getVitesse(), distanceTotale);
