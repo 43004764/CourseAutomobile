@@ -62,7 +62,7 @@ public class GestionnaireCourses {
     }
 
     public void creerCourse(String id, String nom, double distance) {
-        course = new Course(id, nom, distance); // remplace la course précédente
+        course = new Course(id, nom, distance);
     }
 
     public void inscrireVoiture(String id) {
