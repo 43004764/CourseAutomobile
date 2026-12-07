@@ -40,7 +40,6 @@ public class MenuConsole {
         }
     }
 
-    // Mode automatique : voitures et course prédéfinies, aucune saisie
     public void lancerModeAuto() {
         gestionnaire.ajouterVoiture(new Voiture("V1", "Ferrari", "Ferrari", 20));
         gestionnaire.ajouterVoiture(new Voiture("V2", "BMW", "BMW", 15));
