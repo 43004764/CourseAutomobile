@@ -85,7 +85,6 @@ public class Course {
         return demarree && toutesArrivees();
     }
 
-    // Classement : nombre de tours, puis temps théorique (distance / vitesse), puis identifiant
     public List<Participation> getClassement() {
         List<Participation> classement = new ArrayList<>(participations);
         classement.sort(ordreClassement());
