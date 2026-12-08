@@ -9,7 +9,6 @@ public class Classement {
         this.arrivees = new ArrayList<>();
     }
 
-    // Enregistre une voiture à son arrivée ; renvoie sa position, ou -1 si elle est déjà enregistrée
     public synchronized int enregistrer(Voiture v) {
         if (arrivees.contains(v)) {
             return -1;
