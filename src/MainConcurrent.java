@@ -18,9 +18,27 @@ public class MainConcurrent {
         System.out.println("Distance : " + course.getDistanceTotale() + " km");
 
         Classement classement = new Classement();
+        List<Thread> threads = new ArrayList<>();
         for (Participation p : course.getParticipations()) {
             Thread t = new Thread(new VoitureRunnable(p, course.getDistanceTotale(), classement));
+            threads.add(t);
             t.start();
         }
+    try {
+        for (Thread t : threads) {
+        t.join();
+        }
+    } catch (InterruptedException e) {
+        System.out.println("Attente interrompue : classement final indisponible.");
+        Thread.currentThread().interrupt();
+    return;
+}
+
+System.out.println("============== CLASSEMENT ==============");
+int rang = 1;
+for (Voiture v : classement.getArrivees()) {
+    System.out.println(rang + ". " + v.getNom());
+    rang++;
+}
     }
 }
