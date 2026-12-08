@@ -16,6 +16,11 @@ public class MainConcurrent {
         Course course = gestionnaire.getCourse();
         System.out.println("========== COURSE CONCURRENTE ==========");
         System.out.println("Distance : " + course.getDistanceTotale() + " km");
+        List<String> noms = new ArrayList<>();
+        for (Participation part : course.getParticipations()) {
+            noms.add(part.getVoiture().getNom());
+        }
+        System.out.println("Participants : " + String.join(", ", noms));
 
         Classement classement = new Classement();
         List<Thread> threads = new ArrayList<>();
