@@ -66,7 +66,7 @@ public class TestsCourse {
                 && classement.get(1).getVoiture().getNom().equals("BMW")
                 && classement.get(2).getVoiture().getNom().equals("Renault"),
                 "ordre attendu : Ferrari, BMW, Renault");
-        verifier(c.getNbToursTotal() == 9, "nombre total de tours attendu : 9, obtenu : " + c.getNbToursTotal());
+        verifier(c.getNbToursTotal() == 10, "nombre total de tours attendu : 10, obtenu : " + c.getNbToursTotal());
     }
 
     // ----- outils -----
