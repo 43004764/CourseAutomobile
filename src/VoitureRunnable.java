@@ -1,6 +1,6 @@
 public class VoitureRunnable implements Runnable {
 
-    private static final int DELAI_MS = 500; // délai identique pour toutes les voitures
+    private static final int DELAI_MS = 500;
 
     private Participation participation;
     private double distanceTotale;
