@@ -23,10 +23,21 @@ pipeline {
                 sh 'java -cp build/classes:build/test TestsCourse'
             }
         }
+        stage('Docker Build') {
+            steps {
+                sh 'docker build -t course-automobile:latest -t course-automobile:$BUILD_NUMBER .'
+            }
+        }
+        stage('Docker Run') {
+            steps {
+                sh 'docker rm -f course-automobile || true'
+                sh 'docker run --name course-automobile course-automobile:latest'
+            }
+        }
     }
 
     post {
-        success { echo 'Pipeline reussi : compilation et tests OK.' }
+        success { echo 'Pipeline reussi : compilation, tests et deploiement Docker OK.' }
         failure { echo 'Pipeline en echec : voir la sortie de l etape en erreur.' }
     }
 }
