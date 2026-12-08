@@ -1,13 +1,15 @@
 public class VoitureRunnable implements Runnable {
 
-    private static final int DELAI_MS = 500;
+    private static final int DELAI_MS = 500; // délai identique pour toutes les voitures
 
     private Participation participation;
     private double distanceTotale;
+    private Classement classement;
 
-    public VoitureRunnable(Participation participation, double distanceTotale) {
+    public VoitureRunnable(Participation participation, double distanceTotale, Classement classement) {
         this.participation = participation;
         this.distanceTotale = distanceTotale;
+        this.classement = classement;
     }
 
     @Override
@@ -18,7 +20,8 @@ public class VoitureRunnable implements Runnable {
             System.out.println("[" + nom + "] " + participation.getDistanceParcourue()
                     + " / " + distanceTotale + " km");
             if (participation.estArrivee()) {
-                System.out.println(nom + " franchit la ligne d'arrivée !");
+                int position = classement.enregistrer(participation.getVoiture());
+                System.out.println(nom + " franchit la ligne d'arrivée ! (position " + position + ")");
             } else {
                 try {
                     Thread.sleep(DELAI_MS);

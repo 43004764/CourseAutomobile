@@ -15,8 +15,11 @@ public class MainConcurrent {
         System.out.println("========== COURSE CONCURRENTE ==========");
         System.out.println("Distance : " + course.getDistanceTotale() + " km");
 
+        Classement classement = new Classement(); // classement partagé par tous les threads
+
+        // un thread par voiture
         for (Participation p : course.getParticipations()) {
-            Thread t = new Thread(new VoitureRunnable(p, course.getDistanceTotale()));
+            Thread t = new Thread(new VoitureRunnable(p, course.getDistanceTotale(), classement));
             t.start();
         }
     }
